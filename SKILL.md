@@ -1,13 +1,19 @@
 ---
-name: app-builder
-description: Build an app or feature through a plan-first, test-driven workflow with separate implementation, adversarial test-audit, and code-review agents. Use when asked to create an application, implement a feature, or make a substantial change.
+name: implement
+description: Implement apps and features through a plan-first, test-driven workflow with separate implementation, adversarial test-audit, and code-review agents. Use when asked to create an application or implement a feature or substantial change.
 ---
 
-# App builder
+# Implement
 
 Coordinate app and feature work as a plan-first workflow with explicit handoffs. Keep the product requirements central, follow the repository's existing conventions, and make the smallest complete change.
 
-![App builder workflow: discovery, planning, test-first implementation, adversarial test audit, and independent review](app-builder-flow.svg)
+## Task input
+
+Task: $ARGUMENTS
+
+Treat supplied arguments as the task brief. If no arguments are supplied, use the user's surrounding request; if there is no clear task, ask what they want implemented.
+
+![Implementation workflow: discovery, planning, test-first implementation, adversarial test audit, and independent review](implementation-flow.svg)
 
 ## Portability and delegation
 

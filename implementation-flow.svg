@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1320" role="img" aria-labelledby="title description">
-  <title id="title">App builder skill workflow</title>
+  <title id="title">Implementation skill workflow</title>
   <desc id="description">A plan-first workflow: discover project guidance and ask before creating an AGENTS file, plan feature slices, repeat a test-author red phase and frontend or backend implementer green phase, then run an independent adversarial test audit and read-only code review before reporting results.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
@@ -23,7 +23,7 @@
   </defs>
 
   <rect width="1200" height="1320" fill="#f6f8fc"/>
-  <text x="600" y="46" text-anchor="middle" class="title">APP / FEATURE DELIVERY</text>
+  <text x="600" y="46" text-anchor="middle" class="title">IMPLEMENTATION WORKFLOW</text>
   <text x="600" y="73" text-anchor="middle" class="subtitle">Plan first · prove the behavior · implement · challenge the tests · review independently</text>
 
   <rect x="410" y="100" width="380" height="72" class="card" fill="#eaf2ff" stroke="#8eb5ff"/>

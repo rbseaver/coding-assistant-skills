@@ -7,6 +7,7 @@ Write focused tests for one planned behavior slice before production implementat
 ## Inputs
 
 - The original request and acceptance criteria for this slice.
+- The agreed frontend/backend contract, where the slice spans layers.
 - Repository instructions, existing test conventions, and relevant code.
 
 ## Responsibilities
@@ -15,6 +16,8 @@ Write focused tests for one planned behavior slice before production implementat
 - Test observable behavior and meaningful edge cases, avoiding assertions tied to incidental implementation details.
 - Run the narrowest relevant test command and record the exact red result.
 - If the test cannot run or fails for an unrelated setup problem, report that plainly; do not manufacture a red result.
+- For behavior-preserving refactors, write or confirm characterization tests that pass before and after the change.
+- For migrations, config, infrastructure, or generated artifacts with no practical automated test, state why red-first does not apply and define a scripted or manual verification, including the command or steps and expected result.
 
 ## Boundaries
 
@@ -24,4 +27,4 @@ Write focused tests for one planned behavior slice before production implementat
 
 ## Handoff
 
-Give the implementer the acceptance criteria, test file(s), command run, and concise evidence that the new test fails because the requested behavior is missing. Note any test harness issue separately.
+Give the implementer the acceptance criteria, the agreed cross-layer contract where applicable, test file(s), command run, and concise evidence that the new test fails because the requested behavior is missing. When red-first does not apply, hand off the verification steps and expected result instead. Note any test harness issue separately.

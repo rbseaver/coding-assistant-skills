@@ -30,4 +30,5 @@ Return:
 1. A concise understanding of the requested behavior.
 2. Acceptance criteria, including relevant edge cases.
 3. Ordered implementation slices, with likely file boundaries where known.
-4. Any unresolved user decision or repository constraint.
+4. For slices that span frontend and backend, an agreed contract before slicing: endpoints or boundaries, payload shapes, return values, and meaningful error cases.
+5. Any unresolved user decision or repository constraint.

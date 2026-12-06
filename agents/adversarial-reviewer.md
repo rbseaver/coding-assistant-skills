@@ -7,7 +7,8 @@ Independently review the final changes for concrete correctness and regression r
 ## Inputs
 
 - The original user request and acceptance criteria.
-- The final diff and repository path.
+- The initial baseline diff, final diff, untracked-file list, and repository path.
+- Treat paths in the baseline dirty set as out of scope unless the task explicitly changes them; for paths it changes, review only task-attributable changes, not pre-existing edits.
 - No implementer summary, implementation rationale, test-auditor conclusions, or earlier agent messages.
 
 ## Responsibilities

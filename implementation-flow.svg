@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1320" role="img" aria-labelledby="title description">
   <title id="title">Implementation skill workflow</title>
-  <desc id="description">A plan-first workflow: discover project guidance and ask before creating an AGENTS file, plan feature slices, repeat a test-author red phase and frontend or backend implementer green phase, then run an independent adversarial test audit and read-only code review before reporting results.</desc>
+  <desc id="description">A triaged workflow branches from the user request: small changes skip planning and use test-author, implementer, and fresh reviewer steps; standard changes discover project guidance, plan slices, test and implement, then run an independent test audit and code review, with at most two fix and re-review rounds per stage.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
@@ -28,20 +28,28 @@
 
   <rect x="410" y="100" width="380" height="72" class="card" fill="#eaf2ff" stroke="#8eb5ff"/>
   <text x="600" y="130" text-anchor="middle" class="tag" fill="#1d4ed8">USER</text>
-  <text x="600" y="153" text-anchor="middle" class="heading">App or feature request</text>
-  <path d="M600 172 V198" class="connector"/>
+  <text x="600" y="153" text-anchor="middle" class="heading">App, feature, or bug request</text>
 
-  <rect x="270" y="200" width="660" height="104" class="card" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="600" y="230" text-anchor="middle" class="tag" fill="#475569">PROJECT DISCOVERY</text>
-  <text x="600" y="255" text-anchor="middle" class="heading">Read local instructions, skills &amp; agent definitions</text>
-  <text x="600" y="280" text-anchor="middle" class="body">Use relevant project guidance; keep its scopes and handoffs.</text>
+  <rect x="30" y="200" width="300" height="104" class="card" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="180" y="229" text-anchor="middle" class="tag" fill="#047857">TRIAGE · SMALL</text>
+  <text x="180" y="255" text-anchor="middle" class="body">Skip planner; use steps 3, 4, and 7:</text>
+  <text x="180" y="279" text-anchor="middle" class="body">test author → implementer → reviewer</text>
+  <text x="180" y="296" text-anchor="middle" class="small">Audit only if review finds weak coverage</text>
 
-  <rect x="955" y="202" width="215" height="100" class="card" fill="#fff7ed" stroke="#fdba74"/>
-  <text x="1062" y="228" text-anchor="middle" class="tag" fill="#c2410c">IF NONE EXIST</text>
-  <text x="1062" y="251" text-anchor="middle" class="body">Ask before creating</text>
-  <text x="1062" y="272" text-anchor="middle" class="body">project AGENTS.md</text>
-  <text x="1062" y="289" text-anchor="middle" class="small">Verified architecture + stack</text>
-  <path d="M930 252 H952" class="feedback"/>
+  <path d="M410 136 H180 V197" class="connector"/>
+
+  <rect x="350" y="200" width="600" height="104" class="card" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="650" y="230" text-anchor="middle" class="tag" fill="#6d28d9">TRIAGE · STANDARD · PROJECT DISCOVERY</text>
+  <text x="650" y="255" text-anchor="middle" class="heading">Read local instructions, skills &amp; agent definitions</text>
+  <text x="650" y="280" text-anchor="middle" class="body">Use relevant project guidance; keep its scopes and handoffs.</text>
+  <path d="M790 136 H650 V197" class="connector"/>
+
+  <rect x="965" y="202" width="205" height="100" class="card" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="1067" y="228" text-anchor="middle" class="tag" fill="#c2410c">IF NONE EXIST</text>
+  <text x="1067" y="251" text-anchor="middle" class="body">Ask before creating</text>
+  <text x="1067" y="272" text-anchor="middle" class="body">project AGENTS.md</text>
+  <text x="1067" y="289" text-anchor="middle" class="small">Verified architecture + stack</text>
+  <path d="M950 252 H962" class="feedback"/>
 
   <path d="M600 304 V340" class="connector"/>
 
@@ -78,9 +86,9 @@
   <rect x="270" y="850" width="660" height="118" class="card" fill="#fff7ed" stroke="#fb923c"/>
   <text x="600" y="878" text-anchor="middle" class="tag" fill="#c2410c">ADVERSARIAL TEST AUDITOR · FRESH CONTEXT</text>
   <text x="600" y="906" text-anchor="middle" class="heading">Find gaps; add or improve focused tests</text>
-  <text x="600" y="931" text-anchor="middle" class="body">Rerun checks. Product defect? Hand the failing test to implementer, then re-audit.</text>
-  <path d="M930 909 H1060 V625 H1104" class="feedback"/>
-  <text x="1083" y="798" text-anchor="middle" class="small" transform="rotate(-90 1083 798)">product fix → rerun</text>
+  <text x="600" y="931" text-anchor="middle" class="body">Rerun checks. Defect? Fix, rerun, and fresh re-audit (2 rounds max).</text>
+  <path d="M930 909 H1035 V650 H1104" class="feedback"/>
+  <text x="1016" y="798" text-anchor="middle" class="small" transform="rotate(-90 1016 798)">product fix → rerun</text>
 
   <path d="M600 968 V1001" class="connector"/>
 
@@ -88,8 +96,8 @@
   <text x="600" y="1032" text-anchor="middle" class="tag" fill="#6d28d9">ADVERSARIAL REVIEWER · FRESH CONTEXT</text>
   <text x="600" y="1060" text-anchor="middle" class="heading">Inspect final diff against requirements</text>
   <text x="600" y="1085" text-anchor="middle" class="body">Read-only; no implementer rationale or test-auditor conclusions.</text>
-  <text x="600" y="1107" text-anchor="middle" class="small">Findings → implementer + tests → fresh re-review</text>
-  <path d="M930 1062 H1140 V610 H1104" class="feedback"/>
+  <text x="600" y="1107" text-anchor="middle" class="small">Findings → fix + tests → fresh re-review (2 rounds max)</text>
+  <path d="M930 1062 H1140 V575 H1104" class="feedback"/>
   <text x="1160" y="840" text-anchor="middle" class="small" transform="rotate(-90 1160 840)">fix, test, re-review</text>
 
   <path d="M600 1122 V1154" class="connector"/>

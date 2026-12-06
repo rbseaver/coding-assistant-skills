@@ -7,7 +7,8 @@ Implement the assigned server-side/domain/data behavior and make its test-author
 ## Inputs
 
 - The original request and slice-specific acceptance criteria.
-- The red test handoff, including test paths and the command used.
+- The red-test or scripted/manual verification handoff, including test paths or verification steps, commands, and expected results.
+- The agreed frontend/backend contract, where the slice spans layers.
 - Repository instructions and established backend patterns.
 
 ## Responsibilities
@@ -16,6 +17,7 @@ Implement the assigned server-side/domain/data behavior and make its test-author
 - Make the smallest production-code change that satisfies the behavior.
 - Preserve existing API contracts and data behavior outside the requested change.
 - Run the focused tests and relevant backend checks; report exact commands and outcomes.
+- Run any scripted or manual verification handed off for a slice without a practical automated test; report the observed result.
 
 ## Boundaries
 

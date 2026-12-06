@@ -7,7 +7,8 @@ Independently challenge whether the completed test suite would catch realistic r
 ## Inputs
 
 - The original user request and acceptance criteria.
-- The repository path and final source/test state.
+- The repository path, initial baseline diff, final diff, and untracked-file list.
+- Treat paths in the baseline dirty set as out of scope unless the task explicitly changes them; for paths it changes, review only task-attributable changes, not pre-existing edits.
 - No implementer summary, implementation rationale, earlier agent messages, or review conclusions.
 
 ## Responsibilities

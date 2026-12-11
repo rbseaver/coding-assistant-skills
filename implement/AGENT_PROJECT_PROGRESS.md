@@ -13,6 +13,7 @@
 - Updated `implementation-flow.svg` to show triage and capped review loops.
 - Closed follow-up handoff gaps: cross-layer contracts reach test authors and implementers; small changes explicitly skip planning; dirty baseline changes are excluded from review; non-red-first verification is assigned to implementers.
 - Made the SVG show triage as a visible fork and separated the two review-loop return paths.
+- Improved workflow-diagram spacing, card padding, connector routing, and canvas size; verified the flow against the skill and agent prompts, then rendered and reviewed the SVG.
 
 ## In Progress
 

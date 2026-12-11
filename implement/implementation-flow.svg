@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1320" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 1260 1320" role="img" aria-labelledby="title description">
   <title id="title">Implementation skill workflow</title>
-  <desc id="description">A triaged workflow branches from the user request: small changes skip planning and use test-author, implementer, and fresh reviewer steps; standard changes discover project guidance, plan slices, test and implement, then run an independent test audit and code review, with at most two fix and re-review rounds per stage.</desc>
+  <desc id="description">A triaged workflow branches from the user request: small changes skip planning and use test-author, implementer, and fresh reviewer steps, with a conditional test audit only for weak reviewer coverage before close-out; standard changes discover project guidance, plan slices, test and implement, then run an independent test audit and code review, with at most two fix and re-review rounds per stage.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
@@ -22,7 +22,7 @@
     </style>
   </defs>
 
-  <rect width="1200" height="1320" fill="#f6f8fc"/>
+  <rect x="-30" width="1260" height="1320" fill="#f6f8fc"/>
   <text x="600" y="46" text-anchor="middle" class="title">IMPLEMENTATION WORKFLOW</text>
   <text x="600" y="73" text-anchor="middle" class="subtitle">Plan first · prove the behavior · implement · challenge the tests · review independently</text>
 
@@ -30,23 +30,60 @@
   <text x="600" y="111" text-anchor="middle" class="tag" fill="#1d4ed8">USER</text>
   <text x="600" y="132" text-anchor="middle" class="heading">App, feature, or bug request</text>
 
-  <rect x="450" y="152" width="300" height="34" class="card" fill="#eaf2ff" stroke="#8eb5ff"/>
-  <text x="600" y="174" text-anchor="middle" class="tag" fill="#1d4ed8">TASK TRIAGE</text>
-  <path d="M600 146 V150" class="connector"/>
+  <rect x="450" y="160" width="300" height="34" class="card" fill="#eaf2ff" stroke="#8eb5ff"/>
+  <text x="600" y="182" text-anchor="middle" class="tag" fill="#1d4ed8">TASK TRIAGE</text>
+  <path d="M600 146 V158" class="connector"/>
 
-  <rect x="30" y="200" width="300" height="104" class="card" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="20" y="200" width="320" height="104" class="card" fill="#ecfdf5" stroke="#6ee7b7"/>
   <text x="180" y="229" text-anchor="middle" class="tag" fill="#047857">TRIAGE · SMALL</text>
-  <text x="180" y="255" text-anchor="middle" class="body">Skip planner; use steps 3, 4, and 7:</text>
-  <text x="180" y="279" text-anchor="middle" class="body">test author → implementer → reviewer</text>
+  <text x="180" y="255" text-anchor="middle" class="body">Skip planner and routine test audit:</text>
+  <text x="180" y="279" text-anchor="middle" class="body">test author → implementer → fresh reviewer</text>
   <text x="180" y="296" text-anchor="middle" class="small">Audit only if review finds weak coverage</text>
 
-  <path d="M450 169 H180 V198" class="connector"/>
+  <path d="M450 177 H180 V198" class="connector"/>
+
+  <rect x="35" y="340" width="290" height="110" class="card" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="180" y="370" text-anchor="middle" class="tag" fill="#b45309">TEST AUTHOR · TEST FILES ONLY</text>
+  <text x="180" y="395" text-anchor="middle" class="body">Write a focused repro/test.</text>
+  <text x="180" y="417" text-anchor="middle" class="small">Manual verification when tests don't fit.</text>
+  <text x="180" y="432" text-anchor="middle" class="small">Handoff: steps + expected result.</text>
+  <path d="M180 304 V330" class="connector"/>
+
+  <rect x="35" y="478" width="290" height="110" class="card" fill="#ffffff" stroke="#34d399"/>
+  <text x="180" y="508" text-anchor="middle" class="tag" fill="#047857">IMPLEMENTER · PRODUCTION CODE</text>
+  <text x="180" y="533" text-anchor="middle" class="body">Make the test pass, or run</text>
+  <text x="180" y="553" text-anchor="middle" class="body">the verification handoff.</text>
+  <text x="180" y="568" text-anchor="middle" class="small">Report results; don't weaken tests.</text>
+  <path d="M180 450 V468" class="connector"/>
+
+  <rect x="35" y="616" width="290" height="110" class="card" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="180" y="646" text-anchor="middle" class="tag" fill="#6d28d9">INDEPENDENT REVIEW · FRESH CONTEXT</text>
+  <text x="180" y="671" text-anchor="middle" class="body">Review the final change.</text>
+  <text x="180" y="693" text-anchor="middle" class="small">Weak coverage or post-fix → audit.</text>
+  <text x="180" y="708" text-anchor="middle" class="small">Adequate coverage → close out.</text>
+  <path d="M180 588 V606" class="connector"/>
+
+  <rect x="35" y="754" width="290" height="86" class="card" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="180" y="783" text-anchor="middle" class="tag" fill="#c2410c">CONDITIONAL · TEST AUDITOR</text>
+  <text x="180" y="808" text-anchor="middle" class="body">Weak coverage only</text>
+  <text x="180" y="828" text-anchor="middle" class="small">Defect → fix, re-review + re-audit (max 2)</text>
+  <path d="M180 726 V744" class="feedback"/>
+  <path d="M35 828 H10 V533" class="feedback" style="marker-end:none"/>
+  <path d="M10 533 H25" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="35" y="878" width="290" height="96" class="card" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="180" y="909" text-anchor="middle" class="tag" fill="#047857">CLOSE OUT</text>
+  <text x="180" y="936" text-anchor="middle" class="body">Final checks &amp; honest report</text>
+  <text x="180" y="954" text-anchor="middle" class="small">Results · findings · blockers</text>
+  <path d="M325 666 H340 V926 H335" class="connector"/>
+  <text x="352" y="798" text-anchor="start" class="small">adequate coverage · close out</text>
+  <path d="M180 840 V868" class="connector"/>
 
   <rect x="350" y="200" width="600" height="104" class="card" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="650" y="230" text-anchor="middle" class="tag" fill="#6d28d9">TRIAGE · STANDARD · PROJECT DISCOVERY</text>
   <text x="650" y="255" text-anchor="middle" class="heading">Read local instructions, skills &amp; agent definitions</text>
   <text x="650" y="280" text-anchor="middle" class="body">Use relevant project guidance; keep its scopes and handoffs.</text>
-  <path d="M600 186 V198" class="connector"/>
+  <path d="M750 177 H780 V190" class="connector"/>
 
   <rect x="965" y="202" width="205" height="100" class="card" fill="#fff7ed" stroke="#fdba74"/>
   <text x="1067" y="228" text-anchor="middle" class="tag" fill="#c2410c">IF NONE EXIST</text>
@@ -55,56 +92,56 @@
   <text x="1067" y="289" text-anchor="middle" class="small">Verified architecture + stack</text>
   <path d="M950 252 H963" class="feedback"/>
 
-  <path d="M600 304 V340" class="connector"/>
+  <path d="M600 304 V332" class="connector"/>
 
   <rect x="355" y="342" width="490" height="100" class="card" fill="#f0ebff" stroke="#b9a2ff"/>
   <text x="600" y="371" text-anchor="middle" class="tag" fill="#6d28d9">PLANNER</text>
   <text x="600" y="397" text-anchor="middle" class="heading">Acceptance criteria &amp; small behavior slices</text>
   <text x="600" y="421" text-anchor="middle" class="body">Resolve consequential product or architecture choices with the user.</text>
-  <path d="M600 442 V484" class="connector"/>
+  <path d="M600 442 V494" class="connector"/>
 
-  <rect x="55" y="486" width="1090" height="326" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-  <text x="85" y="518" class="tag" fill="#1d4ed8">REPEAT FOR EACH SLICE</text>
+  <rect x="350" y="486" width="790" height="326" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="380" y="518" class="tag" fill="#1d4ed8">REPEAT FOR EACH SLICE</text>
 
-  <rect x="100" y="546" width="405" height="130" class="card" fill="#ffffff" stroke="#f59e0b"/>
-  <text x="302" y="577" text-anchor="middle" class="tag" fill="#b45309">TEST AUTHOR · TEST FILES ONLY</text>
-  <text x="302" y="606" text-anchor="middle" class="heading">Write behavior-focused tests</text>
-  <text x="302" y="632" text-anchor="middle" class="body">Run them and confirm the intended RED result.</text>
-  <text x="302" y="655" text-anchor="middle" class="small">Handoff: criteria, test paths, command + failure evidence</text>
+  <rect x="390" y="546" width="330" height="130" class="card" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="555" y="577" text-anchor="middle" class="tag" fill="#b45309">TEST AUTHOR · TEST FILES ONLY</text>
+  <text x="555" y="606" text-anchor="middle" class="heading">Write behavior-focused tests</text>
+  <text x="555" y="632" text-anchor="middle" class="body">Confirm RED, or state why red-first does not apply.</text>
+  <text x="555" y="655" text-anchor="middle" class="small">Handoff: criteria, verification, command + evidence</text>
 
-  <rect x="695" y="546" width="405" height="130" class="card" fill="#ffffff" stroke="#34d399"/>
-  <text x="897" y="577" text-anchor="middle" class="tag" fill="#047857">IMPLEMENTER · PRODUCTION CODE</text>
-  <text x="897" y="606" text-anchor="middle" class="heading">Frontend and/or backend</text>
-  <text x="897" y="632" text-anchor="middle" class="body">Implement the behavior; make the tests GREEN.</text>
-  <text x="897" y="655" text-anchor="middle" class="small">Keep tests intact; run focused checks</text>
+  <rect x="800" y="546" width="300" height="130" class="card" fill="#ffffff" stroke="#34d399"/>
+  <text x="950" y="577" text-anchor="middle" class="tag" fill="#047857">IMPLEMENTER · PRODUCTION CODE</text>
+  <text x="950" y="606" text-anchor="middle" class="heading">Frontend and/or backend</text>
+  <text x="950" y="632" text-anchor="middle" class="body">Implement; pass tests or verify manually.</text>
+  <text x="950" y="655" text-anchor="middle" class="small">Keep tests intact; report check results.</text>
 
-  <path d="M505 611 H693" class="connector"/>
-  <text x="598" y="596" text-anchor="middle" class="small">red-test handoff</text>
+  <path d="M730 611 H790" class="connector"/>
+  <text x="760" y="596" text-anchor="middle" class="small">handoff</text>
 
-  <path d="M897 676 V741 H302 V678" class="feedback"/>
-  <rect x="475" y="724" width="250" height="30" rx="15" fill="#eff6ff"/>
-  <text x="600" y="744" text-anchor="middle" class="small" fill="#1d4ed8">next slice, until plan is complete</text>
+  <path d="M950 676 V741 H555 V686" class="feedback"/>
+  <rect x="665" y="724" width="250" height="30" rx="15" fill="#eff6ff"/>
+  <text x="790" y="744" text-anchor="middle" class="small" fill="#1d4ed8">next slice, until plan is complete</text>
 
-  <path d="M600 812 V848" class="connector"/>
+  <path d="M600 812 V840" class="connector"/>
 
-  <rect x="270" y="850" width="660" height="118" class="card" fill="#fff7ed" stroke="#fb923c"/>
-  <text x="600" y="878" text-anchor="middle" class="tag" fill="#c2410c">ADVERSARIAL TEST AUDITOR · FRESH CONTEXT</text>
-  <text x="600" y="906" text-anchor="middle" class="heading">Find gaps; add or improve focused tests</text>
-  <text x="600" y="931" text-anchor="middle" class="body">Rerun checks. Defect? Fix, rerun, and fresh re-audit (2 rounds max).</text>
-  <path d="M930 909 H1120 V650 H1102" class="feedback"/>
+  <rect x="350" y="850" width="660" height="118" class="card" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="680" y="878" text-anchor="middle" class="tag" fill="#c2410c">ADVERSARIAL TEST AUDITOR · FRESH CONTEXT</text>
+  <text x="680" y="906" text-anchor="middle" class="heading">Find gaps; add or improve focused tests</text>
+  <text x="680" y="931" text-anchor="middle" class="body">Rerun checks. Defect? Fix, rerun, and fresh re-audit (2 rounds max).</text>
+  <path d="M1010 909 H1120 V650 H1102" class="feedback"/>
   <text x="1092" y="798" text-anchor="middle" class="small" transform="rotate(-90 1092 798)">product fix → rerun</text>
 
-  <path d="M600 968 V1002" class="connector"/>
+  <path d="M600 968 V994" class="connector"/>
 
-  <rect x="270" y="1004" width="660" height="118" class="card" fill="#f5f3ff" stroke="#a78bfa"/>
-  <text x="600" y="1032" text-anchor="middle" class="tag" fill="#6d28d9">ADVERSARIAL REVIEWER · FRESH CONTEXT</text>
-  <text x="600" y="1060" text-anchor="middle" class="heading">Inspect final diff against requirements</text>
-  <text x="600" y="1085" text-anchor="middle" class="body">Read-only; no implementer rationale or test-auditor conclusions.</text>
-  <text x="600" y="1107" text-anchor="middle" class="small">Findings → fix + tests → fresh re-review (2 rounds max)</text>
-  <path d="M930 1062 H1140 V575 H1102" class="feedback"/>
+  <rect x="350" y="1004" width="660" height="118" class="card" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="680" y="1032" text-anchor="middle" class="tag" fill="#6d28d9">ADVERSARIAL REVIEWER · FRESH CONTEXT</text>
+  <text x="680" y="1060" text-anchor="middle" class="heading">Inspect final diff against requirements</text>
+  <text x="680" y="1085" text-anchor="middle" class="body">Read-only; no implementer rationale or test-auditor conclusions.</text>
+  <text x="680" y="1107" text-anchor="middle" class="small">Findings → fix + tests → fresh re-review (2 rounds max)</text>
+  <path d="M1010 1062 H1140 V575 H1102" class="feedback"/>
   <text x="1160" y="840" text-anchor="middle" class="small" transform="rotate(-90 1160 840)">fix, test, re-review</text>
 
-  <path d="M600 1122 V1155" class="connector"/>
+  <path d="M600 1122 V1147" class="connector"/>
 
   <rect x="410" y="1157" width="380" height="86" class="card" fill="#ecfdf5" stroke="#6ee7b7"/>
   <text x="600" y="1188" text-anchor="middle" class="tag" fill="#047857">CLOSE OUT</text>

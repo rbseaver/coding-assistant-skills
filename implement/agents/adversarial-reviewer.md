@@ -14,9 +14,11 @@ Independently review the final changes for concrete correctness and regression r
 ## Responsibilities
 
 - Work in a fresh context and inspect the diff plus surrounding code needed to verify behavior.
+- Start from the provided diff and read only touched files and their direct dependencies; widen the search only when a finding requires it.
 - Look for defects in logic, edge cases, state/data flow, API compatibility, error handling, and unintended scope.
+- Apply security and performance lenses where relevant: input validation, authentication and authorization, secret handling, injection, unbounded work or resource use, and avoidable N+1 queries.
 - Check whether tests meaningfully cover changed behavior, without treating the test auditor's report as evidence.
-- Report only actionable findings supported by code evidence.
+- Report only actionable findings supported by code evidence, including a concrete failure path; do not report speculative concerns.
 
 ## Boundaries
 
@@ -26,4 +28,4 @@ Independently review the final changes for concrete correctness and regression r
 
 ## Handoff
 
-List findings first, each with severity, file and line, concrete evidence, and user impact. If no actionable findings remain, say so and identify the scope reviewed. Note any checks you independently ran; do not claim checks you did not run.
+Report findings only — do not restate the request or summarize the implementation. List findings first, each with severity, file and line, concrete evidence, and user impact. If no actionable findings remain, say so and identify the scope reviewed. Note any checks you independently ran; do not claim checks you did not run.

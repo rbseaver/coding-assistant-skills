@@ -19,8 +19,10 @@ Treat supplied arguments as the task brief. If no arguments are supplied, use th
 
 Classify the task before starting and state the classification and reason in one line. The user may override the classification.
 
-- **Small**: one clear behavior or bug fix that does not require cross-layer contracts or consequential planning. Skip the planner and use steps 3, 4, and 7: the test author writes the focused repro/characterization test, the implementer makes the fix, and a reviewer checks it in a fresh context. Run the adversarial test auditor only if the reviewer identifies weak coverage.
+- **Small**: one clear behavior or bug fix that does not require cross-layer contracts or consequential planning. Skip the planner and use steps 1, 3, 4, 7, and 8: the test author writes the focused repro/characterization test, the implementer makes the fix, and a reviewer checks it in a fresh context. The orchestrator states two or three acceptance criteria inline before handing off, since the planner who normally writes them is skipped. Run the adversarial test auditor only if the reviewer identifies weak coverage.
 - **Standard**: a new app or feature, a multi-slice change, cross-layer work, or behavior with meaningful ambiguity or architectural risk. Use the full workflow below.
+
+If a task classified as small turns out to span layers, grow beyond its slice, or surface material ambiguity, reclassify it as standard and run the workflow from planning onward.
 
 ## Portability and delegation
 
@@ -37,6 +39,7 @@ Classify the task before starting and state the classification and reason in one
 ## Model selection (best-effort)
 
 - When the host supports model selection and exposes reliable cost/capability choices, prefer the least costly model likely to complete each role accurately. Use a more capable model only when the task's complexity or risk warrants it, or the current model cannot make progress.
+- For the adversarial test auditor and reviewer, prefer a different model from the one used for implementation when the host allows it and the cost is comparable; model diversity widens blind-spot coverage.
 - If model selection is unsupported, unavailable, or unclear, continue with the model already in use. Do not retry selection, block the workflow, or invent provider-specific model IDs or settings.
 - Treat model choice as an optional host capability, not a requirement for using this skill.
 
@@ -62,5 +65,5 @@ Classify the task before starting and state the classification and reason in one
 - Tests describe observable behavior, not a preferred internal implementation. Confirm the red result is caused by the missing behavior, not a broken test harness.
 - The final test auditor may edit tests only. It must not change production code or make tests pass by weakening expectations.
 - The reviewer is read-only. Report findings with severity, file and line, concrete evidence, and impact. Do not make speculative findings or report style preferences as defects.
-- When a test audit or review uncovers a defect, route code fixes to an implementer and rerun affected checks. Then re-audit or re-review in a fresh context. Allow at most two fix-and-re-review rounds per stage; if findings remain after that, stop and report them openly instead of continuing indefinitely.
+- When a test audit or review uncovers a behavioral defect, have the test author add a failing regression test first, then route the fix to an implementer and rerun affected checks. For non-behavioral findings (migrations, config, generated artifacts), hand off the scripted or manual verification instead. Then re-audit or re-review in a fresh context. Allow at most two fix-and-re-review rounds per stage; if findings remain after that, stop and report them openly instead of continuing indefinitely.
 - Do not commit, push, release, or perform destructive actions unless the user explicitly asks.

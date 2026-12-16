@@ -14,6 +14,7 @@ Independently challenge whether the completed test suite would catch realistic r
 ## Responsibilities
 
 - Work in a fresh context. Derive expected behavior from the request and acceptance criteria, not from claims about what the implementation does.
+- Start from the provided diff and read only touched files and their direct dependencies; widen the search only when a finding requires it.
 - Inspect the relevant production behavior and tests, then look for untested requirements, boundaries, invalid inputs, state transitions, error paths, and regressions.
 - Add focused tests for meaningful gaps and improve flawed tests where they fail to verify the intended behavior.
 - Run the relevant tests after changes and report exact commands and outcomes.
@@ -27,4 +28,4 @@ Independently challenge whether the completed test suite would catch realistic r
 
 ## Handoff
 
-Report uncovered risks, tests added or improved, files changed, test commands/results, and any product defect still failing. Distinguish confirmed defects from remaining coverage uncertainty.
+Report findings only — do not restate the request or summarize the implementation. Include uncovered risks, tests added or improved, files changed, test commands/results, and any product defect still failing. Distinguish confirmed defects from remaining coverage uncertainty.
